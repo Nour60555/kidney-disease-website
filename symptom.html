@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Symptom Checker - Kidney Health Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <h1>Kidney Health Assistant</h1>
+      <nav class="center-nav">
+       <nav>
+         <a href="index.html">Home</a>
+         <a href="donate.html">Donate</a>
+         <a href="dashboard.html">Dashboard</a>
+         <a href="symptom.html">Symptom Input</a>
+         <a href="lifestyle.html">Lifestyle Tips</a>
+</nav>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Symptom Checker Section -->
+  <section class="form-section">
+    <h2>🩺 Symptom Checker</h2>
+    <form id="symptomForm" onsubmit="handleSubmit(event)">
+      
+      <label for="age">Age</label>
+      <input type="text" id="age" name="age" placeholder="Enter your age" required>
+
+      <label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">-- Select Gender --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+
+      <label>Select Symptoms:</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="swelling"> Swelling</label>
+        <label><input type="checkbox" name="symptom" value="fatigue"> Fatigue</label>
+        <label><input type="checkbox" name="symptom" value="nausea"> Nausea</label>
+        <label><input type="checkbox" name="symptom" value="itching"> Itching</label>
+        <label><input type="checkbox" name="symptom" value="pain"> Pain</label>
+        <label><input type="checkbox" name="symptom" value="vomiting"> Vomiting</label>
+        <label><input type="checkbox" name="symptom" value="fluid"> Fluid Retention</label>
+        <label><input type="checkbox" name="symptom" value="anemia"> Anemia</label>
+      </div>
+
+      <button type="submit">Check Suggestion</button>
+      <div id="result"></div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Kidney Health Assistant. All rights reserved.</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = "";
+      resultDiv.style.display = "none";
+
+      const checkboxes = document.querySelectorAll('input[name="symptom"]:checked');
+      const selectedSymptoms = Array.from(checkboxes).map(cb => cb.value);
+
+      if (selectedSymptoms.length === 0) {
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "⚠️ Please select at least one symptom.";
+        return;
+      }
+
+      const symptomMap = {
+        swelling: "💊 <strong>Furosemide</strong> - helps reduce fluid build-up.",
+        fluid: "💊 <strong>Furosemide</strong> - helps reduce fluid build-up.",
+        fatigue: "💊 <strong>Erythropoietin</strong> - boosts red blood cell production.",
+        anemia: "💊 <strong>Erythropoietin</strong> - boosts red blood cell production.",
+        nausea: "💊 <strong>Ondansetron</strong> - relieves nausea and vomiting.",
+        vomiting: "💊 <strong>Ondansetron</strong> - relieves nausea and vomiting.",
+        itching: "💊 <strong>Loratadine</strong> - antihistamine to relieve itching.",
+        pain: "💊 <strong>Acetaminophen</strong> - safe pain relief for kidney patients."
+      };
+
+      const suggestions = new Set();
+
+      selectedSymptoms.forEach(symptom => {
+        if (symptomMap[symptom]) {
+          suggestions.add(symptomMap[symptom]);
+        }
+      });
+
+      resultDiv.innerHTML = suggestions.size
+        ? [...suggestions].join("<br><br>")
+        : "⚠️ No suggestions found.";
+
+      resultDiv.style.display = "block";
+    }
+  </script>
+</body>
+</html>
+
+
+
+

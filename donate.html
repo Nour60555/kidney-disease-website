@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donate - Kidney Health Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <h1>Kidney Health Assistant</h1>
+      <nav>
+        
+        <a href="index.html">Home</a>
+        <a href="donate.html">Donate</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="symptom.html">Symptom Input</a>
+        <a href="lifestyle.html">Lifestyle Tips</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Donation Section -->
+  <main class="container donate-section">
+    <h2>❤️ Support Kidney Health</h2>
+    <p>Your donation helps raise awareness and support kidney disease research, education, and treatment.</p>
+
+    <!-- Donation Form -->
+    <form id="donationForm" onsubmit="handleDonate(event)">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" placeholder="John Doe" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="john@example.com" required>
+
+      <label for="visa">Visa Card Number (14 digits)</label>
+      <input type="text" id="visa" name="visa" placeholder="12345678901234" required maxlength="14" pattern="\d{14}" title="Enter exactly 14 digits">
+
+      <label>Choose Donation Amount</label>
+      <div class="radio-group">
+        <label><input type="radio" name="amount" value="10" required> $10</label>
+        <label><input type="radio" name="amount" value="25"> $25</label>
+        <label><input type="radio" name="amount" value="50"> $50</label>
+        <label><input type="radio" name="amount" value="custom" id="customAmountRadio"> Custom</label>
+      </div>
+
+      <input type="number" id="customAmountInput" name="customAmount" placeholder="Enter custom amount" style="display: none;" min="1">
+
+      <button type="submit" class="btn">Donate Now</button>
+    </form>
+
+    <!-- OTP Section -->
+    <div id="otpSection" style="display: none;">
+      <p>An OTP has been sent to your Visa. (Use <strong>123456</strong> to simulate.)</p>
+      <label for="otp">Enter OTP</label>
+      <input type="text" id="otp" placeholder="Enter 6-digit OTP">
+      <button onclick="verifyOTP()" class="btn">Verify OTP</button>
+    </div>
+
+    <!-- Thank You Message -->
+    <div id="thankYouMessage" class="thank-you" style="display: none;">
+      🎉 Thank you for your donation and support! 💚<br>
+      A confirmation has been sent to your email.
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Kidney Health Assistant. All rights reserved.</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const customRadio = document.getElementById("customAmountRadio");
+    const customInput = document.getElementById("customAmountInput");
+
+    document.querySelectorAll("input[name='amount']").forEach(radio => {
+      radio.addEventListener("change", () => {
+        if (customRadio.checked) {
+          customInput.style.display = "block";
+          customInput.required = true;
+        } else {
+          customInput.style.display = "none";
+          customInput.required = false;
+        }
+      });
+    });
+
+    function handleDonate(event) {
+      event.preventDefault();
+
+      const visaValue = document.getElementById("visa").value.trim();
+
+      // Check visa is 14 digits
+      if (!/^\d{14}$/.test(visaValue)) {
+        alert("Please enter a valid 14-digit Visa number.");
+        return;
+      }
+
+      // Simulate sending OTP
+      alert("OTP has been sent to your Visa (use 123456 to simulate).");
+
+      document.getElementById("donationForm").style.display = "none";
+      document.getElementById("otpSection").style.display = "block";
+    }
+
+    function verifyOTP() {
+      const enteredOTP = document.getElementById("otp").value.trim();
+      if (enteredOTP === "123456") {
+        document.getElementById("otpSection").style.display = "none";
+        document.getElementById("thankYouMessage").style.display = "block";
+      } else {
+        alert("Incorrect OTP. Please try again.");
+      }
+    }
+  </script>
+
+</body>
+</html>

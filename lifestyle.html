@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lifestyle Tips - Kidney Health Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4faff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background: #121212;
+      color: #f4faff;
+    }
+
+    header {
+      background: #003366;
+      color: white;
+      padding: 1rem 0;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: background 0.3s;
+    }
+
+    body.dark-mode .container {
+      background: #1e1e1e;
+    }
+
+    h2 {
+      color: #003366;
+      text-align: center;
+    }
+
+    body.dark-mode h2 {
+      color: #cbe8ff;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background: #003366;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Kidney Health Assistant</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="donate.html">Donate</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="symptom.html">Symptom Input</a>
+      <a href="lifestyle.html">Lifestyle Tips</a>
+    </nav>
+  </header>
+
+  <!-- Lifestyle Tips Content -->
+  <div class="container">
+    <h2>🌿 Lifestyle Tips</h2>
+    <ul>
+      <li><strong>Stay Hydrated:</strong> Drink plenty of water unless advised otherwise by your doctor.</li>
+      <li><strong>Reduce Salt Intake:</strong> Too much salt increases blood pressure and damages kidneys.</li>
+      <li><strong>Exercise Regularly:</strong> Walking, swimming, or yoga helps manage weight and blood pressure.</li>
+      <li><strong>Eat a Kidney-Friendly Diet:</strong> Include fresh fruits, vegetables, and lean proteins.</li>
+      <li><strong>Avoid Smoking & Alcohol:</strong> These can worsen kidney damage and cause other issues.</li>
+      <li><strong>Limit Processed Foods:</strong> Packaged foods often contain high sodium and phosphorus.</li>
+      <li><strong>Manage Diabetes & Hypertension:</strong> These are the leading causes of kidney disease.</li>
+      <li><strong>Regular Checkups:</strong> Get your blood pressure and kidney function tested regularly.</li>
+    </ul>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Kidney Health Assistant. Stay healthy, live well.</p>
+  </footer>
+
+  <!-- Auto Dark Mode Script -->
+  <!--script>
+    const hour = new Date().getHours();
+    if (hour >= 19 || hour < 6) {
+      document.body.classList.add("dark-mode");
+    }
+  </script>
+
+</body>
+</html>
